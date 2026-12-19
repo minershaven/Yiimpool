@@ -137,8 +137,8 @@ export SSH_ASKPASS=${SSH_ASKPASS_SCRIPT}
 # necessary if working with development servers with self-signed
 # certificates.
 SSH_OPTIONS="-oLogLevel=error"
-SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=no"
-SSH_OPTIONS="${SSH_OPTIONS} -oUserKnownHostsFile=/dev/null"
+# Remember the stratum server's host key on first contact and refuse a changed one
+SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=accept-new"
 
 # Load in a base 64 encoded version of the script.
 B64_blocknotify=$(base64 --wrap=0 "${script_blocknotify}")

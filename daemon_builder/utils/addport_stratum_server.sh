@@ -339,8 +339,8 @@ export SSH_ASKPASS=${SSH_ASKPASS_SCRIPT}
 # necessary if working with development servers with self-signed
 # certificates.
 SSH_OPTIONS="-oLogLevel=error"
-SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=no"
-SSH_OPTIONS="${SSH_OPTIONS} -oUserKnownHostsFile=/dev/null"
+# Remember the stratum server's host key on first contact and refuse a changed one
+SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=accept-new"
 
 B64_remote=$(base64 --wrap=0 "${script_remote}")
 system_remote="base64 -d - > ${remote_script} <<< ${B64_remote};"
@@ -375,8 +375,8 @@ export SSH_ASKPASS=${SSH_ASKPASS_SCRIPT}
 # necessary if working with development servers with self-signed
 # certificates.
 SSH_OPTIONS="-oLogLevel=error"
-SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=no"
-SSH_OPTIONS="${SSH_OPTIONS} -oUserKnownHostsFile=/dev/null"
+# Remember the stratum server's host key on first contact and refuse a changed one
+SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=accept-new"
 
 B64_remote=$(base64 --wrap=0 "${script_remote}")
 system_remote="base64 -d - > ${remote_script} <<< ${B64_remote};"
@@ -411,8 +411,8 @@ export SSH_ASKPASS=${SSH_ASKPASS_SCRIPT}
 # necessary if working with development servers with self-signed
 # certificates.
 SSH_OPTIONS="-oLogLevel=error"
-SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=no"
-SSH_OPTIONS="${SSH_OPTIONS} -oUserKnownHostsFile=/dev/null"
+# Remember the stratum server's host key on first contact and refuse a changed one
+SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=accept-new"
 
 B64_remote=$(base64 --wrap=0 "${script_remote}")
 system_remote="base64 -d - > ${remote_script} <<< ${B64_remote};"

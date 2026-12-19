@@ -63,8 +63,6 @@ fi
 # BTC Donation: $BTCDON                                                        #
 #                                                                              #
 ################################################################################
-sudo chmod 777 $STORAGE_ROOT/yiimp/site/log/.
-sudo chmod 777 $STORAGE_ROOT/yiimp/site/log/debug.log
 LOG_DIR=$STORAGE_ROOT/yiimp/site/log
 CRONS=$STORAGE_ROOT/yiimp/site/crons
 screen -dmS main bash $CRONS/main.sh
@@ -239,6 +237,9 @@ sudo cp -r coin_form.php /home/crypto-data/yiimp/site/web/yaamp/modules/admin
 print_success "Server cleanup and configuration completed successfully"
 
 cd $HOME/Yiimpoolv1/yiimp_single || exit 1
-sudo chmod 755 $STORAGE_ROOT/yiimp/site/log
-sudo chmod 644 $STORAGE_ROOT/yiimp/site/log/debug.log
 sudo chown -R www-data:www-data $STORAGE_ROOT/yiimp/site/log
+sudo chmod 2775 $STORAGE_ROOT/yiimp/site/log
+sudo chmod 664 $STORAGE_ROOT/yiimp/site/log/debug.log
+# PHP (www-data) and the cron jobs (admin user, in group www-data) both write here
+sudo setfacl -R -m g:www-data:rwX $STORAGE_ROOT/yiimp/site/log
+sudo setfacl -d -m g:www-data:rwX $STORAGE_ROOT/yiimp/site/log

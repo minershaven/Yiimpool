@@ -91,6 +91,12 @@ sudo find $STORAGE_ROOT/yiimp/site/ -type f -exec chmod 664 {} +
 sudo chgrp www-data $STORAGE_ROOT -R
 sudo chmod g+w $STORAGE_ROOT -R
 
+print_status "Protecting configuration files with passwords and API keys..."
+for _secret in serverconfig.php keys.php; do
+    sudo chown root:www-data "$STORAGE_ROOT/yiimp/site/configuration/${_secret}"
+    sudo chmod 640 "$STORAGE_ROOT/yiimp/site/configuration/${_secret}"
+done
+
 print_header "YiiMP Customization"
 print_status "Applying YiimPool customizations..."
 

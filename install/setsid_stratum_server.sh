@@ -79,8 +79,8 @@ export SSH_ASKPASS=${SSH_ASKPASS_SCRIPT}
 # LogLevel error is to suppress the hosts warning. The others are
 # necessary if working with development servers with self-signed certificates.
 SSH_OPTIONS="-oLogLevel=error"
-SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=no"
-SSH_OPTIONS="${SSH_OPTIONS} -oUserKnownHostsFile=/dev/null"
+# Remember the stratum server's host key on first contact and refuse a changed one
+SSH_OPTIONS="${SSH_OPTIONS} -oStrictHostKeyChecking=accept-new"
 
 #----------------------------------------------------------------------
 # Run the scripts on the remote server.

@@ -140,9 +140,10 @@ define('SMTP_DEFAULT_HELO', 'mypool-server.example.com');
 define('YAAMP_USE_NGINX', true);
 
 // nicehash keys deposit account & amount to deposit at a time
-define('NICEHASH_API_KEY', '521c254d-8cc7-4319-83d2-ac6c604b5b49');
-define('NICEHASH_API_ID', '9205');
-define('NICEHASH_DEPOSIT', '3J9tapPoFCtouAZH7Th8HAPsD8aoykEHzk');
+// fill these in with your own NiceHash account before enabling YAAMP_USE_NICEHASH_API
+define('NICEHASH_API_KEY', '');
+define('NICEHASH_API_ID', '0000');
+define('NICEHASH_DEPOSIT', '');
 define('NICEHASH_DEPOSIT_AMOUNT', '0.01');
 
 \$cold_wallet_table = array(

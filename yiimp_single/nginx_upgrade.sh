@@ -77,6 +77,20 @@ sudo cp nginx_confs/letsencrypt.conf /etc/nginx/yiimpool
 sudo sed -i "s#/var/run/php/php[0-9.]*-fpm.sock#/var/run/php/php${PHP_VERSION}-fpm.sock#" \
     /etc/nginx/phpmyadmin.conf /etc/nginx/yiimpool/php_fastcgi.conf
 
+# phpMyAdmin answers only this server and the admin IP(s) given during setup
+# (the same list as YIIMP_ADMIN_IP: one address, a comma-separated list or a CIDR range)
+print_status "Restricting phpMyAdmin to the admin IP..."
+{
+    echo "allow 127.0.0.1;"
+    echo "allow ::1;"
+    IFS=',' read -ra _pma_ips <<< "${PublicIP:-}"
+    for _ip in "${_pma_ips[@]}"; do
+        _ip="${_ip//[[:space:]]/}"
+        [[ "$_ip" =~ ^[0-9A-Fa-f:.]+(/[0-9]{1,3})?$ ]] && echo "allow ${_ip};"
+    done
+    echo "deny all;"
+} | sudo tee /etc/nginx/yiimpool/phpmyadmin_allow.conf >/dev/null
+
 print_status "Removing default site configurations..."
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo rm -f /etc/nginx/sites-available/default*

@@ -225,7 +225,6 @@ fi
 
 if [[ ("${errorexist}" == "false") ]]; then
     print_status "Setting permissions for build directory..."
-    sudo chmod -R 777 $STORAGE_ROOT/daemon_builder/temp_coin_builds/${coindir}
     sudo find $STORAGE_ROOT/daemon_builder/temp_coin_builds/${coindir}/ -type d -exec chmod 755 {} \;
     sudo find $STORAGE_ROOT/daemon_builder/temp_coin_builds/${coindir}/ -type f -exec chmod 755 {} \;
     print_success "Permissions set successfully"

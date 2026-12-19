@@ -4,11 +4,25 @@ All notable changes to YiimPool are documented here.
 
 ---
 
+## [v2.8.2] — 2026-12-19 (security)
+
+### Security
+
+- **phpMyAdmin only from the admin IP** — `/phpmyadmin` answers only this server and the admin IP(s) given during setup (the same list as `YIIMP_ADMIN_IP`), via `/etc/nginx/yiimpool/phpmyadmin_allow.conf`. Its full-privilege database account is `'user'@'localhost'` instead of `'user'@'%'` (still `%` with WireGuard, where the database is on another server).
+- **sudo asks for a password after the first boot** — the install keeps passwordless sudo, then `first_boot.sh` rewrites `/etc/sudoers.d/<admin>` so sudo needs the admin's password, except for commands run as `www-data` (the `yiimp` tool) and `service nginx start|stop|restart` (the cron job). Skipped for accounts with no usable password, so a key-only cloud user is never locked out of root. The file says how to go back.
+- **Secrets readable only by root and www-data** — `serverconfig.php` (database and admin passwords) and `keys.php` (exchange API keys) are `root:www-data 640` instead of world-readable.
+- **No world-writable log folder** — the boot script no longer runs `chmod 777` on the log folder at every start. The folder is `www-data` with group write (setgid and a default ACL), so PHP and the cron jobs can both write.
+- **Stratum servers keep their identity** — SSH to remote stratum servers uses `StrictHostKeyChecking=accept-new` with the normal known_hosts file instead of accepting any host key.
+- **No stranger's NiceHash account** — the generated `serverconfig.php` no longer carries someone else's NiceHash API key and deposit address.
+- Coin build folders are no longer briefly `chmod -R 777`.
+
+---
+
 ## [v2.8.1] — 2026-12-19 (minershaven fork)
 
 ### Changes
 
-- **Installer pulls from the minershaven repositories** — `install.sh` clones `minershaven/Yiimpool` (tag `v2.8.1`) and repoints an existing checkout's `origin` there; the update check and **Upgrade YiimPool** read releases from `minershaven/Yiimpool`.
+- **Installer pulls from the minershaven repositories** — `install.sh` clones `minershaven/Yiimpool` and repoints an existing checkout's `origin` there; the update check and **Upgrade YiimPool** read releases from `minershaven/Yiimpool`.
 - **YiiMP source from `minershaven/yiimp`** — new installs, extra stratum servers and the stratum build test clone `https://github.com/minershaven/yiimp.git`. The upgrade scripts switch servers whose `.yiimp.conf` still names `Kudaraidee/yiimp` to the fork.
 - Docs, badges, the install command and the pool site footer link point to the fork. Credits to Afiniel are unchanged.
 

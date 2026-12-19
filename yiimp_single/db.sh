@@ -172,9 +172,14 @@ print_success "Performance optimizations applied"
 print_header "phpMyAdmin Setup"
 print_status "Creating phpMyAdmin user..."
 
-print_info "Creating phpMyAdmin user '${PHPMyAdminUser}' with full privileges"
-sudo mariadb -u root -p"${DBRootPassword}" -e "CREATE USER '${PHPMyAdminUser}'@'%' IDENTIFIED BY '${PHPMyAdminPassword}';"
-sudo mariadb -u root -p"${DBRootPassword}" -e "GRANT ALL PRIVILEGES ON *.* TO '${PHPMyAdminUser}'@'%' WITH GRANT OPTION;"
+# phpMyAdmin logs in from this server; only a WireGuard setup (database on another server) needs remote logins
+PMAHost='localhost'
+if [[ "$wireguard" == "true" ]]; then
+    PMAHost='%'
+fi
+print_info "Creating phpMyAdmin user '${PHPMyAdminUser}'@'${PMAHost}' with full privileges"
+sudo mariadb -u root -p"${DBRootPassword}" -e "CREATE USER '${PHPMyAdminUser}'@'${PMAHost}' IDENTIFIED BY '${PHPMyAdminPassword}';"
+sudo mariadb -u root -p"${DBRootPassword}" -e "GRANT ALL PRIVILEGES ON *.* TO '${PHPMyAdminUser}'@'${PMAHost}' WITH GRANT OPTION;"
 sudo mariadb -u root -p"${DBRootPassword}" -e "FLUSH PRIVILEGES;"
 
 print_status "Restarting MariaDB service..."
