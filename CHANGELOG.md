@@ -4,6 +4,16 @@ All notable changes to YiimPool are documented here.
 
 ---
 
+## [v2.8.1] — 2026-12-19 (minershaven fork)
+
+### Changes
+
+- **Installer pulls from the minershaven repositories** — `install.sh` clones `minershaven/Yiimpool` (tag `v2.8.1`) and repoints an existing checkout's `origin` there; the update check and **Upgrade YiimPool** read releases from `minershaven/Yiimpool`.
+- **YiiMP source from `minershaven/yiimp`** — new installs, extra stratum servers and the stratum build test clone `https://github.com/minershaven/yiimp.git`. The upgrade scripts switch servers whose `.yiimp.conf` still names `Kudaraidee/yiimp` to the fork.
+- Docs, badges, the install command and the pool site footer link point to the fork. Credits to Afiniel are unchanged.
+
+---
+
 ## [v2.8.0] — 2026-12-10 (yearly update)
 
 ### Bug Fixes
@@ -207,4 +217,4 @@ Initial tracked release. Established base installer flow for single-server YiiMP
 
 ---
 
-*For support, open an issue on [GitHub](https://github.com/afiniel/Yiimpoolv1/issues) or join [Discord](https://discord.gg/vV3JvN5JFm).*
+*For support, open an issue on [GitHub](https://github.com/minershaven/Yiimpool/issues) or join [Discord](https://discord.gg/vV3JvN5JFm).*

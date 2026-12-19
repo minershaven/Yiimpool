@@ -11,6 +11,7 @@
 source /etc/functions.sh
 source /etc/yiimpool.conf
 source $STORAGE_ROOT/yiimp/.yiimp.conf
+[[ "$YiiMPRepo" == *Kudaraidee/yiimp* ]] && YiiMPRepo='https://github.com/minershaven/yiimp.git'  # older installs: use the minershaven fork
 
 YIIMP_DIR="$STORAGE_ROOT/yiimp/yiimp_setup/yiimp"
 if [[ -d "$YIIMP_DIR" ]]; then

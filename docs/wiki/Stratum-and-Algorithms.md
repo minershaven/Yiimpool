@@ -1,6 +1,6 @@
 # Stratum and algorithms
 
-Stratum is compiled from the current [Kudaraidee/yiimp](https://github.com/Kudaraidee/yiimp) source during install and on **Manage and upgrade → Upgrade stratum only**.
+Stratum is compiled from the current [minershaven/yiimp](https://github.com/minershaven/yiimp) source during install and on **Manage and upgrade → Upgrade stratum only**.
 
 ## How it is built
 

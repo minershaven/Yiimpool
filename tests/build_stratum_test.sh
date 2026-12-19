@@ -6,7 +6,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-YIIMP_REPO="${1:-https://github.com/Kudaraidee/yiimp.git}"
+YIIMP_REPO="${1:-https://github.com/minershaven/yiimp.git}"
 WORK="$(mktemp -d)"
 export STRATUM_BUILD_LOG="$WORK/stratum-build.log"
 

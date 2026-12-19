@@ -4,7 +4,7 @@
 # Updated by Afiniel for Yiimpool use...
 # This script is intended to be run like this:
 #
-# curl https://raw.githubusercontent.com/afiniel/yiimp_install_script/master/install.sh | bash
+# curl https://raw.githubusercontent.com/minershaven/Yiimpool/master/install.sh | bash
 #
 #########################################################
 

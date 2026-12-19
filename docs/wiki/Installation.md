@@ -3,7 +3,7 @@
 Log in as a user with `sudo` (or root on a fresh VPS) and run:
 
 ```bash
-curl https://raw.githubusercontent.com/afiniel/Yiimpoolv1/master/install.sh | bash
+curl https://raw.githubusercontent.com/minershaven/Yiimpool/master/install.sh | bash
 ```
 
 The script installs git, clones the installer at the current release tag into `~/Yiimpoolv1` and opens the setup wizard. To install a specific release: `curl ... | TAG=v2.8.0 bash`.

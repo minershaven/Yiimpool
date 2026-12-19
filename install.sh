@@ -15,7 +15,7 @@
 #########################################################
 
 # Default version tag if not provided as environment variable
-TAG=${TAG:-v2.8.0}
+TAG=${TAG:-v2.8.1}
 
 # File paths
 YIIMPOOL_VERSION_FILE="/etc/yiimpoolversion.conf"
@@ -39,7 +39,7 @@ install_git() {
 clone_or_update_repo() {
   if [ ! -d "$YIIMPOOL_INSTALL_DIR" ]; then
     echo "[YiimPool] Cloning installer repository (tag ${TAG})..."
-    git clone -b "${TAG}" --depth 1 https://github.com/afiniel/Yiimpoolv1 "$YIIMPOOL_INSTALL_DIR" < /dev/null
+    git clone -b "${TAG}" --depth 1 https://github.com/minershaven/Yiimpool "$YIIMPOOL_INSTALL_DIR" < /dev/null
     echo "[YiimPool] Repository cloned to $YIIMPOOL_INSTALL_DIR"
   else
     echo "[YiimPool] Updating installer checkout to tag ${TAG}..."
@@ -57,6 +57,8 @@ clone_or_update_repo() {
     fi
 
     cd "$YIIMPOOL_INSTALL_DIR"
+    # older installs cloned afiniel/Yiimpoolv1: point them at this repository
+    git remote set-url origin https://github.com/minershaven/Yiimpool
     git fetch --depth 1 --force --prune origin tag "${TAG}"
     if ! git checkout -q "${TAG}"; then
       log_error "Failed to update repository to ${TAG}."

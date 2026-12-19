@@ -1,33 +1,24 @@
 # YiimPool — YiiMP Mining Pool Installer
 
 <p align="center">
-  <a href="https://github.com/afiniel/Yiimpoolv1/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/afiniel/Yiimpoolv1"></a>
-  <a href="https://github.com/afiniel/Yiimpoolv1/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/afiniel/Yiimpoolv1/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/minershaven/Yiimpool/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/minershaven/Yiimpool"></a>
+  <a href="https://github.com/minershaven/Yiimpool/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/minershaven/Yiimpool/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://discord.gg/vV3JvN5JFm"><img alt="Discord" src="https://img.shields.io/discord/904564600354254898?label=Discord"></a>
-  <img alt="GitHub issues" src="https://img.shields.io/github/issues/afiniel/Yiimpoolv1">
-  <img alt="Stars" src="https://img.shields.io/github/stars/afiniel/Yiimpoolv1">
+  <img alt="GitHub issues" src="https://img.shields.io/github/issues/minershaven/Yiimpool">
+  <img alt="Stars" src="https://img.shields.io/github/stars/minershaven/Yiimpool">
   <a href="https://github.com/sponsors/afiniel"><img alt="Sponsor" src="https://img.shields.io/github/sponsors/afiniel?label=Sponsor&logo=GitHub"></a>
 </p>
 
 <p align="center">
-  <img alt="Installer runs" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/afiniel/Yiimpoolv1/stats/installs.json">
-  <img alt="Unique installers" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/afiniel/Yiimpoolv1/stats/installers.json">
-  <img alt="Repo views" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/afiniel/Yiimpoolv1/stats/views.json">
-  <img alt="Unique visitors" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/afiniel/Yiimpoolv1/stats/visitors.json">
-</p>
-
-<p align="center">
-  <a href="https://github.com/afiniel/Yiimpoolv1/wiki"><b>Wiki</b></a> ·
+  <a href="https://github.com/minershaven/Yiimpool/wiki"><b>Wiki</b></a> ·
   <a href="CHANGELOG.md"><b>Changelog</b></a> ·
   <a href="https://discord.gg/vV3JvN5JFm"><b>Discord</b></a> ·
   <a href="https://github.com/sponsors/afiniel"><b>Sponsor</b></a>
 </p>
 
-> Usage numbers are all-time totals of installer runs (git clones) and repository views, collected daily from GitHub traffic by the [Usage stats](.github/workflows/traffic-stats.yml) workflow.
-
 ## Overview
 
-YiimPool is a fully automated installer for the [YiiMP](https://github.com/Kudaraidee/yiimp) cryptocurrency mining pool software, targeting Ubuntu and Debian servers. It takes a clean system from zero to a fully operational mining pool — including database setup, web server configuration, stratum compilation, SSL certificates, and server hardening — with minimal manual intervention.
+YiimPool is a fully automated installer for the [YiiMP](https://github.com/minershaven/yiimp) cryptocurrency mining pool software, targeting Ubuntu and Debian servers. It takes a clean system from zero to a fully operational mining pool — including database setup, web server configuration, stratum compilation, SSL certificates, and server hardening — with minimal manual intervention.
 
 **Core capabilities:**
 
@@ -86,7 +77,7 @@ Every supported release is built and tested by CI (stratum compile and full YiiM
 ### Quick Install
 
 ```bash
-curl https://raw.githubusercontent.com/afiniel/Yiimpoolv1/master/install.sh | bash
+curl https://raw.githubusercontent.com/minershaven/Yiimpool/master/install.sh | bash
 ```
 
 ### Configuration Steps
@@ -290,13 +281,13 @@ Full details are in the [CHANGELOG](CHANGELOG.md).
 
 - [Mail-in-a-Box](https://github.com/mail-in-a-box/mailinabox) — base framework and helper functions
 - [cryptopool-builders](https://github.com/cryptopool-builders/Multi-Pool-Installer) — original multi-pool installer
-- [Kudaraidee/yiimp](https://github.com/Kudaraidee/yiimp) — YiiMP source code
+- [minershaven/yiimp](https://github.com/minershaven/yiimp) — YiiMP source code (fork of Kudaraidee/yiimp)
 
 ---
 
 ## Support
 
-- Open an issue on [GitHub](https://github.com/afiniel/Yiimpoolv1/issues)
+- Open an issue on [GitHub](https://github.com/minershaven/Yiimpool/issues)
 - Join the community on [Discord](https://discord.gg/vV3JvN5JFm)
 
 ---

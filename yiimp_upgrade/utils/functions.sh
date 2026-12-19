@@ -25,7 +25,7 @@ BACKUP_DIR="$HOME/yiimpool_backups"
 # Returns the tag string on success, exits non-zero on failure.
 # Does not require jq — uses grep/sed as primary parser with jq as optional enhancement.
 get_latest_release() {
-    local repo="afiniel/Yiimpoolv1"
+    local repo="minershaven/Yiimpool"
     local response latest
 
     response=$(curl -sL --max-time 15 \
@@ -143,6 +143,7 @@ upgrade_stratum() {
         log_message "$RED" "YiiMP repository URL not found in configuration. Exiting..."
         return 1
     fi
+    [[ "$YiiMPRepo" == *Kudaraidee/yiimp* ]] && YiiMPRepo='https://github.com/minershaven/yiimp.git'  # older installs: use the minershaven fork
     
     YIIMP_DIR="$STORAGE_ROOT/yiimp/yiimp_setup/yiimp"
     

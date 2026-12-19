@@ -13,4 +13,4 @@
 | "Could not find directory containing wallet files" | The archive has no daemon binary for Linux x86_64. |
 | Packages skipped with a warning | Optional packages your release no longer ships; the install continues. |
 
-Still stuck? Open an [issue](https://github.com/afiniel/Yiimpoolv1/issues) with your OS, YiimPool version (`cat /etc/yiimpoolversion.conf`) and the relevant log.
+Still stuck? Open an [issue](https://github.com/minershaven/Yiimpool/issues) with your OS, YiimPool version (`cat /etc/yiimpoolversion.conf`) and the relevant log.

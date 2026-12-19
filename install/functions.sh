@@ -809,7 +809,7 @@ yiimpool_latest_release() {
 		cat "$cache"
 		return
 	fi
-	curl -fsS --max-time 4 https://api.github.com/repos/afiniel/Yiimpoolv1/releases/latest 2>/dev/null \
+	curl -fsS --max-time 4 https://api.github.com/repos/minershaven/Yiimpool/releases/latest 2>/dev/null \
 		| sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1 | tee "$cache" 2>/dev/null
 }
 

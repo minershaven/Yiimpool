@@ -7,6 +7,7 @@
 source /etc/functions.sh
 source /etc/yiimpool.conf
 source "$STORAGE_ROOT/yiimp/.yiimp.conf"
+[[ "$YiiMPRepo" == *Kudaraidee/yiimp* ]] && YiiMPRepo='https://github.com/minershaven/yiimp.git'  # older installs: use the minershaven fork
 
 # If yiimp source already exists, remove it so we always get a fresh clone
 if [[ -e "$STORAGE_ROOT/yiimp/yiimp_setup/yiimp" ]]; then
